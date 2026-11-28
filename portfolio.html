@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Fadipe Ayomide John | Web Developer</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- ==================== Google Analytics ==================== -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5BEQGF1L0"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-K5BEQGF1L0');
+    </script>
+</head>
+<body>
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-code"></i> Ayomide
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="portfolio.html" class="active">Portfolio</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== PAGE HEADER ==================== -->
+    <section class="page-header">
+        <div class="container">
+            <h1>My Portfolio</h1>
+            <p>Real websites and portfolios I have designed, built, and deployed</p>
+        </div>
+    </section>
+
+    <!-- ==================== FILTER BUTTONS ==================== -->
+    <section class="portfolio-filters">
+        <div class="container">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="portfolio">Portfolios</button>
+            <button class="filter-btn" data-filter="website">Websites</button>
+        </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO GRID ==================== -->
+    <section class="portfolio-grid-section">
+        <div class="container">
+            <div class="portfolio-grid">
+                <!-- Project 1: Fadipe Funmilayo Portfolio -->
+                <div class="portfolio-item" data-category="portfolio">
+                    <div class="portfolio-image">
+                        <img src="project1.jpg" alt="Fadipe Funmilayo Academic & Development Portfolio">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3>Fadipe Funmilayo Portfolio</h3>
+                                <p>Academic and development portfolio for a FUOYE Economics & Development Studies student</p>
+                                <div class="portfolio-links">
+                                    <a href="https://fadipe-funmilayo.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-small">
+                                        <i class="fas fa-external-link-alt"></i> Live Site
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Fadipe Funmilayo Portfolio</h3>
+                        <p>Personal & Academic Portfolio | Live on Vercel</p>
+                        <div class="portfolio-tech">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Adebiyi Damilola Abraham Portfolio -->
+                <div class="portfolio-item" data-category="portfolio">
+                    <div class="portfolio-image">
+                        <img src="project2.jpg" alt="Adebiyi Damilola Abraham Executive Portfolio">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3>Adebiyi Damilola Portfolio</h3>
+                                <p>Dark-mode professional profile showcasing operations, HR/admin experience, and initiatives</p>
+                                <div class="portfolio-links">
+                                    <a href="https://adebiyi-damilola-a.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-small">
+                                        <i class="fas fa-external-link-alt"></i> Live Site
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Adebiyi Damilola Portfolio</h3>
+                        <p>Executive Profile Website | Live on Vercel</p>
+                        <div class="portfolio-tech">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Fadipe Ayomide John Engineering Portfolio -->
+                <div class="portfolio-item" data-category="website">
+                    <div class="portfolio-image">
+                        <img src="project3.jpg" alt="Fadipe Ayomide John Engineering & Technical Portfolio">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3>Engineering & Technical CV Site</h3>
+                                <p>Computer Engineering & technical mentorship portfolio with CV download and QR code feature</p>
+                                <div class="portfolio-links">
+                                    <a href="https://ayomide-fadipe.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-small">
+                                        <i class="fas fa-external-link-alt"></i> Live Site
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Engineering & Technical CV Site</h3>
+                        <p>Developer & Engineering Portfolio | Live on Vercel</p>
+                        <div class="portfolio-tech">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Fadipe Ayomide John Web Developer Showcase -->
+                <div class="portfolio-item" data-category="website">
+                    <div class="portfolio-image">
+                        <img src="project4.jpg" alt="Fadipe Ayomide John Web Developer Showcase on Vercel">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3>Web Developer Showcase</h3>
+                                <p>Multi-page responsive web development showcase with service breakdowns and contact form</p>
+                                <div class="portfolio-links">
+                                    <a href="https://fadipe-ayomide-john.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-small">
+                                        <i class="fas fa-external-link-alt"></i> Live Site
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Web Developer Showcase</h3>
+                        <p>Responsive Multi-Page Website | Live on Vercel</p>
+                        <div class="portfolio-tech">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: Fadipe Ayomide Personal Portfolio Deployment -->
+                <div class="portfolio-item" data-category="portfolio">
+                    <div class="portfolio-image">
+                        <img src="project5.jpg" alt="Fadipe Ayomide Personal Portfolio on Vercel">
+                        <div class="portfolio-overlay">
+                            <div class="portfolio-info">
+                                <h3>Ayomide Fadipe Personal Site</h3>
+                                <p>Responsive personal web presence highlighting front-end builds, skills, and project links</p>
+                                <div class="portfolio-links">
+                                    <a href="https://ayomidefadipe.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-small">
+                                        <i class="fas fa-external-link-alt"></i> Live Site
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Ayomide Fadipe Personal Site</h3>
+                        <p>Personal Web Portfolio | Live on Vercel</p>
+                        <div class="portfolio-tech">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO STATS ==================== -->
+    <section class="portfolio-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stats-item">
+                    <h3>5+</h3>
+                    <p>Live Vercel Sites</p>
+                </div>
+                <div class="stats-item">
+                    <h3>100%</h3>
+                    <p>Mobile Responsive</p>
+                </div>
+                <div class="stats-item">
+                    <h3>3.54</h3>
+                    <p>CGPA (Distinction, FPI)</p>
+                </div>
+                <div class="stats-item">
+                    <h3>1+</h3>
+                    <p>Years Building Web Projects</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROJECT CATEGORIES INFO ==================== -->
+    <section class="project-categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Types of Websites I Build</h2>
+                <p class="section-subtitle">Focused on clean structure, responsiveness, and fast loading</p>
+            </div>
+
+            <div class="categories-grid">
+                <div class="category-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Personal & Academic Portfolios</h3>
+                    <p>Structured profile websites for students, professionals, speakers, and graduates to showcase credentials and work.</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-store"></i>
+                    <h3>Business & Brand Websites</h3>
+                    <p>Clear, mobile-friendly websites presenting services, value propositions, and direct contact channels.</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-sync-alt"></i>
+                    <h3>Website Redesigns</h3>
+                    <p>Refreshing outdated layouts, fixing broken links, and improving readability and mobile responsiveness.</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Deployment & Basic SEO</h3>
+                    <p>Publishing static/front-end sites on Vercel or Netlify with clean metadata, titles, and search indexing basics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CTA SECTION ==================== -->
+    <section class="cta">
+        <div class="container">
+            <h2>Want a Website Like These?</h2>
+            <p>Let's discuss your goals and build a clean, responsive site for you</p>
+            <a href="contact.html" class="btn btn-light">Start Your Project</a>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Fadipe Ayomide</h4>
+                    <p>Web Developer | Building Clean, Responsive Websites & Portfolios</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>
+                            <a href="mailto:fadipeayomide17@gmail.com">
+                                <i class="fas fa-envelope"></i> Email
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/2349033212713" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/fadipe-ayomide-oo1" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-linkedin"></i> LinkedIn
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Follow Me</h4>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/fadipe-ayomide-oo1" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://github.com/fadmide0001-svg" target="_blank" rel="noopener noreferrer" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://ayomide-fadipe.vercel.app" target="_blank" rel="noopener noreferrer" title="Engineering Portfolio">
+                            <i class="fas fa-globe"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Fadipe Ayomide John. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script src="js/script.js"></script>
+</body>
+</html>
