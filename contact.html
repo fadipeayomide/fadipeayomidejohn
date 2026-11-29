@@ -7,14 +7,11 @@
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-        <!-- ==================== Google Analytics==================== -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5BEQGF1L0"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-K5BEQGF1L0');
-    </script>
+    <!-- ==================== Google Analytics ==================== -->
+
+
+
+
 </head>
 <body>
     <!-- ==================== NAVIGATION ==================== -->
@@ -154,9 +151,7 @@
                         <p>Thank you for reaching out. I'll get back to you soon.</p>
                     </div>
 
-                    <form action="https://formsubmit.co/fadipeayomide17@gmail.com" method="POST" class="contact-form">
-    <!-- Disable CAPTCHA -->
-    <input type="hidden" name="_captcha" value="false">
+                    <form id="contactForm" class="contact-form">
                         <!-- Name Field -->
                         <div class="form-group">
                             <label for="name">Full Name *</label>
@@ -394,6 +389,12 @@
     </footer>
 
     <!-- ==================== SCRIPTS ==================== -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        emailjs.init({
+            publicKey: "NGR6bnH99bRWnd4az"
+        });
+    </script>
     <script src="js/script.js"></script>
 </body>
 </html>
