@@ -639,6 +639,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
+
+    // Alt + A to open private Admin Dashboard
+    if (e.altKey && e.key.toLowerCase() === 'a') {
+        window.location.href = 'admin.html';
+    }
+
 // ==================== CONSOLE EASTER EGG ====================
 console.log('%c👨‍💻 Welcome to Fadipe Ayomide\'s Portfolio!', 'font-size: 20px; color: #007bff; font-weight: bold;');
 console.log('%cLooking for a web developer? Get in touch! 🚀', 'font-size: 16px; color: #28a745;');
