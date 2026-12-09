@@ -1,1 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Ayomide Admin | Portfolio Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <div id="loginScreen" class="login-wrapper">
+        <div class="login-card">
+            <div class="brand-badge">
+                <span class="brand-logo-box">FA</span>
+                <div>
+                    <h2>AYOMIDE ADMIN</h2>
+                    <span class="pill-tag">PRIVATE ACCESS</span>
+                </div>
+            </div>
+            <p class="login-subtitle">Sign in with your Supabase admin credentials to manage your portfolio.</p>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminEmail">Admin Email</label>
+                    <input type="email" id="adminEmail" placeholder="fadipeayomide17@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" placeholder="Enter your password" required>
+                </div>
+                <div id="loginError" class="alert-error" style="display:none;"></div>
+                <button type="submit" id="loginBtn" class="btn-primary full-width">
+                    <i class="fas fa-lock"></i> Sign In to Dashboard
+                </button>
+            </form>
+            <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Public Portfolio</a>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN ADMIN SHELL ==================== -->
+    <div id="adminShell" class="admin-shell" style="display:none;">
+        <!-- Left Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-left">
+                    <span class="brand-logo-box">FA</span>
+                    <span id="sidebarBrandName" class="brand-title">AYOMIDE ADMIN</span>
+                </div>
+                <span class="pill-tag">ADMIN</span>
+            </div>
+
+            <div class="menu-label">MAIN MENU</div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-th-large"></i><span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-section="messages">
+                    <i class="fas fa-envelope"></i><span>Messages / Enquiries</span>
+                    <span id="unreadBadge" class="nav-badge" style="display:none;">0</span>
+                </button>
+                <button class="nav-item" data-section="projects">
+                    <i class="fas fa-folder-open"></i><span>Projects</span>
+                </button>
+                <button class="nav-item" data-section="services">
+                    <i class="fas fa-briefcase"></i><span>Services</span>
+                </button>
+                <button class="nav-item" data-section="clients">
+                    <i class="fas fa-users"></i><span>Clients</span>
+                </button>
+                <button class="nav-item" data-section="analytics">
+                    <i class="fas fa-chart-bar"></i><span>Analytics</span>
+                </button>
+            </nav>
+
+            <div class="menu-label">SYSTEM</div>
+            <nav class="sidebar-nav">
+                <button class="nav-item" data-section="profile">
+                    <i class="fas fa-user-tie"></i><span>Profile</span>
+                </button>
+                <button class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i><span>Settings</span>
+                </button>
+                <button id="logoutBtn" class="nav-item logout-item">
+                    <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-area">
+            <!-- Top Search & Profile Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="mobileMenuBtn" class="icon-btn mobile-only"><i class="fas fa-bars"></i></button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="globalSearch" placeholder="Search enquiries, projects, or clients...">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <a href="index.html" target="_blank" class="btn-outline-sm">
+                        <i class="fas fa-external-link-alt"></i> Live Site
+                    </a>
+                    <div class="admin-user-chip">
+                        <div class="avatar-circle">FA</div>
+                        <span id="loggedAdminEmail">Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <main class="content-wrap">
+
+                <!-- 1. DASHBOARD OVERVIEW -->
+                <section id="sec-dashboard" class="view-section active">
+                    <!-- Vuexy-style Hero Banner + Stat Cards -->
+                    <div class="hero-grid">
+                        <div class="gradient-hero-card">
+                            <div class="hero-card-top">
+                                <div>
+                                    <h3>Website Analytics & Portfolio Overview</h3>
+                                    <p>Live metrics synced with your Supabase database</p>
+                                </div>
+                                <span class="hero-chip">Live Sync</span>
+                            </div>
+                            <div class="hero-metrics-row">
+                                <div class="hero-metric"><span id="heroVisits">0</span><small>Page Views</small></div>
+                                <div class="hero-metric"><span id="heroEnquiries">0</span><small>Enquiries</small></div>
+                                <div class="hero-metric"><span id="heroProjects">0</span><small>Projects</small></div>
+                                <div class="hero-metric"><span id="heroClients">0</span><small>Active Clients</small></div>
+                            </div>
+                        </div>
+
+                        <div class="kpi-grid-4">
+                            <div class="stat-box">
+                                <div class="stat-icon blue"><i class="fas fa-eye"></i></div>
+                                <h2 id="kpiVisitors">0</h2>
+                                <p>Website Visitors</p>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-icon purple"><i class="fas fa-envelope-open-text"></i></div>
+                                <h2 id="kpiEnquiries">0</h2>
+                                <p>Total Enquiries</p>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-icon teal"><i class="fas fa-laptop-code"></i></div>
+                                <h2 id="kpiProjects">0</h2>
+                                <p>Portfolio Projects</p>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-icon amber"><i class="fas fa-user-check"></i></div>
+                                <h2 id="kpiClients">0</h2>
+                                <p>Active Clients</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Chart + Quick Actions -->
+                    <div class="two-col-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h4>Visitor Traffic (Last 7 Days)</h4>
+                                    <small>Daily page views across your portfolio</small>
+                                </div>
+                            </div>
+                            <canvas id="trafficChart" height="120"></canvas>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h4>Quick Actions</h4>
+                                    <small>Jump straight to common tasks</small>
+                                </div>
+                            </div>
+                            <div class="quick-actions-list">
+                                <button class="qa-btn" onclick="switchSection('projects')"><i class="fas fa-plus-circle"></i> Add New Portfolio Project</button>
+                                <button class="qa-btn" onclick="switchSection('messages')"><i class="fas fa-inbox"></i> Review New Enquiries</button>
+                                <button class="qa-btn" onclick="switchSection('services')"><i class="fas fa-tags"></i> Update Service Pricing</button>
+                                <button class="qa-btn" onclick="switchSection('clients')"><i class="fas fa-user-plus"></i> Record New Client</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Enquiries Table -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Recent Enquiries</h4>
+                            <button class="btn-outline-sm" onclick="switchSection('messages')">View All</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Subject</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentEnquiriesBody">
+                                    <tr><td colspan="5" class="muted-center">Loading enquiries...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. MESSAGES / ENQUIRIES -->
+                <section id="sec-messages" class="view-section">
+                    <div class="section-top">
+                        <div>
+                            <h2>Messages & Enquiries</h2>
+                            <p>Manage incoming contact form submissions from your website</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Sender</th>
+                                        <th>Contact</th>
+                                        <th>Subject & Budget</th>
+                                        <th>Message</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="allEnquiriesBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. PROJECTS -->
+                <section id="sec-projects" class="view-section">
+                    <div class="section-top">
+                        <div>
+                            <h2>Portfolio Projects</h2>
+                            <p>Add, update, or remove projects shown in your portfolio</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4>Add New Project</h4>
+                        <form id="projectForm" class="grid-form">
+                            <input type="text" id="projTitle" placeholder="Project Title (e.g. Business Website)" required>
+                            <select id="projCategory">
+                                <option value="portfolio">Portfolio</option>
+                                <option value="web">Web Application</option>
+                                <option value="business">Business Website</option>
+                            </select>
+                            <input type="text" id="projTech" placeholder="Tech Stack (comma separated: HTML5, CSS3, JS)">
+                            <input type="url" id="projUrl" placeholder="Live URL (https://...)">
+                            <textarea id="projDesc" rows="2" placeholder="Short project description..." required></textarea>
+                            <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Save Project</button>
+                        </form>
+                    </div>
+                    <div id="projectsAdminGrid" class="cards-grid-3"></div>
+                </section>
+
+                <!-- 4. SERVICES -->
+                <section id="sec-services" class="view-section">
+                    <div class="section-top">
+                        <div>
+                            <h2>Services & Pricing</h2>
+                            <p>Manage the services displayed under "What I Offer"</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4>Add New Service</h4>
+                        <form id="serviceForm" class="grid-form">
+                            <input type="text" id="srvTitle" placeholder="Service Title (e.g. Landing Page Design)" required>
+                            <input type="text" id="srvPrice" placeholder="Starting Price (e.g. ₦50,000)">
+                            <input type="text" id="srvIcon" placeholder="FontAwesome Icon (e.g. fas fa-code)" value="fas fa-code">
+                            <textarea id="srvDesc" rows="2" placeholder="Service description..." required></textarea>
+                            <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Add Service</button>
+                        </form>
+                    </div>
+                    <div id="servicesAdminGrid" class="cards-grid-3"></div>
+                </section>
+
+                <!-- 5. CLIENTS -->
+                <section id="sec-clients" class="view-section">
+                    <div class="section-top">
+                        <div>
+                            <h2>Client Records</h2>
+                            <p>Track active, pending, and completed client projects</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4>Add Client</h4>
+                        <form id="clientForm" class="grid-form">
+                            <input type="text" id="cliName" placeholder="Client Full Name" required>
+                            <input type="email" id="cliEmail" placeholder="Client Email">
+                            <input type="text" id="cliPhone" placeholder="Phone / WhatsApp">
+                            <input type="text" id="cliProject" placeholder="Project Name">
+                            <select id="cliStatus">
+                                <option value="active">Active</option>
+                                <option value="pending">Pending</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                            <button type="submit" class="btn-primary"><i class="fas fa-user-plus"></i> Save Client</button>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Client</th>
+                                        <th>Contact</th>
+                                        <th>Project</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="clientsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. ANALYTICS -->
+                <section id="sec-analytics" class="view-section">
+                    <div class="section-top">
+                        <div>
+                            <h2>Website Traffic Analytics</h2>
+                            <p>Monitor page visits and top-visited routes</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4>Top Visited Pages</h4>
+                        <div id="topPagesList" class="breakdown-list"></div>
+                    </div>
+                </section>
+
+                <!-- 7. PROFILE -->
+                <section id="sec-profile" class="view-section">
+                    <div class="section-top">
+                        <div>
+                            <h2>Professional Profile</h2>
+                            <p>Update your headline, bio, contact info, and portfolio stats</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <form id="profileForm" class="stack-form">
+                            <div class="two-col-inputs">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="profName">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="profEmail">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Professional Headline</label>
+                                <input type="text" id="profHeadline">
+                            </div>
+                            <div class="form-group">
+                                <label>Bio</label>
+                                <textarea id="profBio" rows="3"></textarea>
+                            </div>
+                            <div class="four-col-inputs">
+                                <div class="form-group"><label>Projects Stat</label><input type="text" id="statProjects"></div>
+                                <div class="form-group"><label>Satisfaction Stat</label><input type="text" id="statSatisfaction"></div>
+                                <div class="form-group"><label>Experience Stat</label><input type="text" id="statExperience"></div>
+                                <div class="form-group"><label>CGPA Stat</label><input type="text" id="statCgpa"></div>
+                            </div>
+                            <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Save Profile</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- 8. SETTINGS -->
+                <section id="sec-settings" class="view-section">
+                    <div class="section-top">
+                        <div>
+                            <h2>Dashboard Settings</h2>
+                            <p>Configure admin branding and EmailJS / Supabase status</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <form id="settingsForm" class="stack-form">
+                            <div class="form-group">
+                                <label>Dashboard Brand Title</label>
+                                <input type="text" id="setAdminTitle" value="AYOMIDE ADMIN">
+                            </div>
+                            <div class="info-banner">
+                                <strong>Connected Stack:</strong> Supabase (`zvgocvikuydtrsorztkv.supabase.co`) + EmailJS (`service_h5dslhx`) + Vercel Serverless API.
+                            </div>
+                            <button type="submit" class="btn-primary"><i class="fas fa-check"></i> Save Settings</button>
+                        </form>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <div id="adminToast" class="toast"></div>
+    <script src="js/admin.js"></script>
+</body>
+</html>
 
