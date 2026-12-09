@@ -249,6 +249,7 @@ function clearErrors() {
     });
 }
 
+// --- UPDATED SECTION 1: submitForm ---
 function submitForm(formElement, fields) {
     const submitBtn = formElement.querySelector('button[type="submit"]');
     const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
@@ -268,6 +269,11 @@ function submitForm(formElement, fields) {
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
     }
 
+    const budgetEl = document.getElementById('budget');
+    const timelineEl = document.getElementById('timeline');
+    const budget = budgetEl ? budgetEl.value.trim() : '';
+    const timeline = timelineEl ? timelineEl.value.trim() : '';
+
     const sendToOwner = emailjs.sendForm(
         EMAILJS_CONFIG.serviceId,
         EMAILJS_CONFIG.templateId,
@@ -285,6 +291,22 @@ function submitForm(formElement, fields) {
             )
         );
     }
+
+    const saveToDatabase = fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            name: fields.name,
+            email: fields.email,
+            phone: fields.phone,
+            subject: fields.subject,
+            budget: budget,
+            timeline: timeline,
+            message: fields.message
+        })
+    }).catch(err => console.warn('DB log warning:', err));
+
+    requests.push(saveToDatabase);
 
     Promise.all(requests)
         .then(function() {
@@ -601,6 +623,20 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+});
+
+// --- UPDATED SECTION 2: VISITOR PAGE VIEW TRACKER ---
+document.addEventListener('DOMContentLoaded', function() {
+    if (!window.location.pathname.includes('admin')) {
+        fetch('/api/track', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                page_path: window.location.pathname || '/',
+                referrer: document.referrer || 'Direct'
+            })
+        }).catch(() => {});
+    }
 });
 
 // ==================== CONSOLE EASTER EGG ====================
