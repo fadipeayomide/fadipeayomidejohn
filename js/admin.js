@@ -1,5 +1,5 @@
 const SUPABASE_URL = 'https://zvgocvikuydtrsorztkv.supabase.co';
-const SUPABASE_ANON_KEY = 'PASTE_YOUR_SUPABASE_ANON_KEY_HERE';
+const SUPABASE_ANON_KEY = 'sb_publishable_xDigo1pgVAh3ZAcNgKieMA_slgiCWkb';
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let trafficChartInstance = null;
