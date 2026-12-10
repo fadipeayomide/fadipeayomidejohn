@@ -12,50 +12,59 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // Login Form
-    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const email = document.getElementById('adminEmail').value.trim();
-        const password = document.getElementById('adminPassword').value;
-        const errBox = document.getElementById('loginError');
-        const btn = document.getElementById('loginBtn');
+    const loginForm = document.getElementById('adminLoginForm');
+    if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value;
+            const errBox = document.getElementById('loginError');
+            const btn = document.getElementById('loginBtn');
 
-        errBox.style.display = 'none';
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+            errBox.style.display = 'none';
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
 
-        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+            const { data, error } = await sb.auth.signInWithPassword({ email, password });
 
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-lock"></i> Sign In to Dashboard';
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-lock"></i> Sign In to Dashboard';
 
-        if (error) {
-            errBox.textContent = error.message;
-            errBox.style.display = 'block';
-            return;
-        }
+            if (error) {
+                errBox.textContent = error.message;
+                errBox.style.display = 'block';
+                return;
+            }
 
-        showDashboard(data.user);
-    });
+            showDashboard(data.user);
+        });
+    }
 
     // Logout
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
-        await sb.auth.signOut();
-        document.getElementById('adminShell').style.display = 'none';
-        document.getElementById('loginScreen').style.display = 'flex';
-    });
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+            await sb.auth.signOut();
+            document.getElementById('adminShell').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'flex';
+        });
+    }
 
     // Sidebar Navigation
     document.querySelectorAll('.nav-item[data-section]').forEach(btn => {
         btn.addEventListener('click', () => {
             switchSection(btn.getAttribute('data-section'));
-            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebar')?.classList.remove('open');
         });
     });
 
     // Mobile Sidebar Toggle
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-        document.getElementById('sidebar').classList.toggle('open');
-    });
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+            document.getElementById('sidebar')?.classList.toggle('open');
+        });
+    }
 
     bindCrudForms();
 });
@@ -73,55 +82,71 @@ function switchSection(sectionName) {
 async function showDashboard(user) {
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('adminShell').style.display = 'flex';
-    document.getElementById('loggedAdminEmail').textContent = user.email;
+    const emailEl = document.getElementById('loggedAdminEmail');
+    if (emailEl) emailEl.textContent = user.email;
     await loadAllDashboardData();
+}
+
+function setTextIfExists(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
 }
 
 // ==================== LOAD ALL DATA ====================
 async function loadAllDashboardData() {
-    const [enqRes, projRes, srvRes, cliRes, viewsRes, profRes] = await Promise.all([
-        sb.from('enquiries').select('*').order('created_at', { ascending: false }),
-        sb.from('projects').select('*').order('sort_order', { ascending: true }),
-        sb.from('services').select('*').order('sort_order', { ascending: true }),
-        sb.from('clients').select('*').order('created_at', { ascending: false }),
-        sb.from('page_views').select('*').order('created_at', { ascending: false }),
-        sb.from('profile_settings').select('*').eq('id', 1).single()
-    ]);
+    try {
+        const [enqRes, projRes, srvRes, cliRes, viewsRes, profRes] = await Promise.all([
+            sb.from('enquiries').select('*').order('created_at', { ascending: false }),
+            sb.from('projects').select('*').order('sort_order', { ascending: true }),
+            sb.from('services').select('*').order('sort_order', { ascending: true }),
+            sb.from('clients').select('*').order('created_at', { ascending: false }),
+            sb.from('page_views').select('*').order('created_at', { ascending: false }),
+            sb.from('profile_settings').select('*').eq('id', 1).maybeSingle()
+        ]);
 
-    const enquiries = enqRes.data || [];
-    const projects = projRes.data || [];
-    const services = srvRes.data || [];
-    const clients = cliRes.data || [];
-    const views = viewsRes.data || [];
-    const profile = profRes.data;
+        if (viewsRes.error) {
+            console.error('Error loading page_views:', viewsRes.error);
+        }
 
-    // KPIs
-    const activeClients = clients.filter(c => c.status === 'active').length;
-    document.getElementById('kpiVisitors').textContent = views.length;
-    document.getElementById('kpiEnquiries').textContent = enquiries.length;
-    document.getElementById('kpiProjects').textContent = projects.length;
-    document.getElementById('kpiClients').textContent = activeClients;
+        const enquiries = enqRes.data || [];
+        const projects = projRes.data || [];
+        const services = srvRes.data || [];
+        const clients = cliRes.data || [];
+        const views = viewsRes.data || [];
+        const profile = profRes.data;
 
-    document.getElementById('heroVisits').textContent = views.length;
-    document.getElementById('heroEnquiries').textContent = enquiries.length;
-    document.getElementById('heroProjects').textContent = projects.length;
-    document.getElementById('heroClients').textContent = activeClients;
+        // KPIs
+        const activeClients = clients.filter(c => String(c.status || '').toLowerCase() === 'active').length;
+        setTextIfExists('kpiVisitors', views.length);
+        setTextIfExists('kpiEnquiries', enquiries.length);
+        setTextIfExists('kpiProjects', projects.length);
+        setTextIfExists('kpiClients', activeClients);
 
-    const unreadCount = enquiries.filter(e => e.status === 'new').length;
-    const badge = document.getElementById('unreadBadge');
-    if (unreadCount > 0) {
-        badge.textContent = unreadCount;
-        badge.style.display = 'inline-block';
-    } else {
-        badge.style.display = 'none';
+        setTextIfExists('heroVisits', views.length);
+        setTextIfExists('heroEnquiries', enquiries.length);
+        setTextIfExists('heroProjects', projects.length);
+        setTextIfExists('heroClients', activeClients);
+
+        const unreadCount = enquiries.filter(e => e.status === 'new').length;
+        const badge = document.getElementById('unreadBadge');
+        if (badge) {
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount;
+                badge.style.display = 'inline-block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        renderEnquiries(enquiries);
+        renderProjects(projects);
+        renderServices(services);
+        renderClients(clients);
+        renderAnalytics(views);
+        if (profile) fillProfileForm(profile);
+    } catch (err) {
+        console.error('Dashboard load failed:', err);
     }
-
-    renderEnquiries(enquiries);
-    renderProjects(projects);
-    renderServices(services);
-    renderClients(clients);
-    renderAnalytics(views);
-    if (profile) fillProfileForm(profile);
 }
 
 // ==================== RENDERERS ====================
@@ -130,42 +155,47 @@ function renderEnquiries(list) {
     const allBody = document.getElementById('allEnquiriesBody');
 
     if (list.length === 0) {
-        recentBody.innerHTML = '<tr><td colspan="5" class="muted-center">No enquiries yet.</td></tr>';
-        allBody.innerHTML = '<tr><td colspan="6" class="muted-center">No enquiries yet.</td></tr>';
+        if (recentBody) recentBody.innerHTML = '<tr><td colspan="5" class="muted-center">No enquiries yet.</td></tr>';
+        if (allBody) allBody.innerHTML = '<tr><td colspan="6" class="muted-center">No enquiries yet.</td></tr>';
         return;
     }
 
-    recentBody.innerHTML = list.slice(0, 5).map(item => `
-        <tr>
-            <td><strong>${escapeHtml(item.name)}</strong></td>
-            <td>${escapeHtml(item.email)}</td>
-            <td>${escapeHtml(item.subject)}</td>
-            <td><span class="status-pill status-${item.status}">${item.status}</span></td>
-            <td>${new Date(item.created_at).toLocaleDateString()}</td>
-        </tr>
-    `).join('');
+    if (recentBody) {
+        recentBody.innerHTML = list.slice(0, 5).map(item => `
+            <tr>
+                <td><strong>${escapeHtml(item.name)}</strong></td>
+                <td>${escapeHtml(item.email)}</td>
+                <td>${escapeHtml(item.subject)}</td>
+                <td><span class="status-pill status-${escapeHtml(item.status)}">${escapeHtml(item.status)}</span></td>
+                <td>${new Date(item.created_at).toLocaleDateString()}</td>
+            </tr>
+        `).join('');
+    }
 
-    allBody.innerHTML = list.map(item => `
-        <tr>
-            <td><strong>${escapeHtml(item.name)}</strong><br><small>${new Date(item.created_at).toLocaleString()}</small></td>
-            <td>${escapeHtml(item.email)}<br><small>${escapeHtml(item.phone || '')}</small></td>
-            <td><strong>${escapeHtml(item.subject)}</strong><br><small>${escapeHtml(item.budget || '')} ${escapeHtml(item.timeline || '')}</small></td>
-            <td>${escapeHtml(item.message)}</td>
-            <td>
-                <select onchange="updateEnquiryStatus('${item.id}', this.value)">
-                    <option value="new" ${item.status === 'new' ? 'selected' : ''}>New</option>
-                    <option value="read" ${item.status === 'read' ? 'selected' : ''}>Read</option>
-                    <option value="replied" ${item.status === 'replied' ? 'selected' : ''}>Replied</option>
-                    <option value="archived" ${item.status === 'archived' ? 'selected' : ''}>Archived</option>
-                </select>
-            </td>
-            <td><button class="btn-danger-sm" onclick="deleteRow('enquiries', '${item.id}')">Delete</button></td>
-        </tr>
-    `).join('');
+    if (allBody) {
+        allBody.innerHTML = list.map(item => `
+            <tr>
+                <td><strong>${escapeHtml(item.name)}</strong><br><small>${new Date(item.created_at).toLocaleString()}</small></td>
+                <td>${escapeHtml(item.email)}<br><small>${escapeHtml(item.phone || '')}</small></td>
+                <td><strong>${escapeHtml(item.subject)}</strong><br><small>${escapeHtml(item.budget || '')} ${escapeHtml(item.timeline || '')}</small></td>
+                <td>${escapeHtml(item.message)}</td>
+                <td>
+                    <select onchange="updateEnquiryStatus('${item.id}', this.value)">
+                        <option value="new" ${item.status === 'new' ? 'selected' : ''}>New</option>
+                        <option value="read" ${item.status === 'read' ? 'selected' : ''}>Read</option>
+                        <option value="replied" ${item.status === 'replied' ? 'selected' : ''}>Replied</option>
+                        <option value="archived" ${item.status === 'archived' ? 'selected' : ''}>Archived</option>
+                    </select>
+                </td>
+                <td><button class="btn-danger-sm" onclick="deleteRow('enquiries', '${item.id}')">Delete</button></td>
+            </tr>
+        `).join('');
+    }
 }
 
 function renderProjects(list) {
     const grid = document.getElementById('projectsAdminGrid');
+    if (!grid) return;
     grid.innerHTML = list.map(p => `
         <div class="item-card">
             <div>
@@ -183,6 +213,7 @@ function renderProjects(list) {
 
 function renderServices(list) {
     const grid = document.getElementById('servicesAdminGrid');
+    if (!grid) return;
     grid.innerHTML = list.map(s => `
         <div class="item-card">
             <div>
@@ -197,6 +228,7 @@ function renderServices(list) {
 
 function renderClients(list) {
     const body = document.getElementById('clientsBody');
+    if (!body) return;
     if (list.length === 0) {
         body.innerHTML = '<tr><td colspan="5" class="muted-center">No client records added yet.</td></tr>';
         return;
@@ -206,10 +238,19 @@ function renderClients(list) {
             <td><strong>${escapeHtml(c.name)}</strong></td>
             <td>${escapeHtml(c.email || '')}<br><small>${escapeHtml(c.phone || '')}</small></td>
             <td>${escapeHtml(c.project_name || '')}</td>
-            <td><span class="status-pill status-${c.status}">${c.status}</span></td>
+            <td><span class="status-pill status-${escapeHtml(c.status)}">${escapeHtml(c.status)}</span></td>
             <td><button class="btn-danger-sm" onclick="deleteRow('clients', '${c.id}')">Delete</button></td>
         </tr>
     `).join('');
+}
+
+function toLocalDateKey(dateInput) {
+    const d = new Date(dateInput);
+    if (Number.isNaN(d.getTime())) return '';
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
 }
 
 function renderAnalytics(views) {
@@ -218,9 +259,9 @@ function renderAnalytics(views) {
     for (let i = 6; i >= 0; i--) {
         const d = new Date();
         d.setDate(d.getDate() - i);
-        const key = d.toISOString().slice(0, 10);
+        const key = toLocalDateKey(d);
         days.push(d.toLocaleDateString(undefined, { weekday: 'short' }));
-        counts.push(views.filter(v => v.created_at && v.created_at.startsWith(key)).length);
+        counts.push(views.filter(v => v.created_at && toLocalDateKey(v.created_at) === key).length);
     }
 
     const ctx = document.getElementById('trafficChart');
@@ -237,17 +278,25 @@ function renderAnalytics(views) {
                     borderRadius: 6
                 }]
             },
-            options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+            options: {
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+            }
         });
     }
 
     const pathCounts = {};
-    views.forEach(v => { pathCounts[v.page_path] = (pathCounts[v.page_path] || 0) + 1; });
+    views.forEach(v => {
+        const path = v.page_path || '/';
+        pathCounts[path] = (pathCounts[path] || 0) + 1;
+    });
     const topList = document.getElementById('topPagesList');
-    const entries = Object.entries(pathCounts).sort((a, b) => b[1] - a[1]);
-    topList.innerHTML = entries.length
-        ? entries.map(([path, cnt]) => `<p style="padding:8px 0;border-bottom:1px solid #e2e8f0;"><strong>${escapeHtml(path)}</strong> — ${cnt} views</p>`).join('')
-        : '<p class="muted-center">No page views recorded yet.</p>';
+    if (topList) {
+        const entries = Object.entries(pathCounts).sort((a, b) => b[1] - a[1]);
+        topList.innerHTML = entries.length
+            ? entries.map(([path, cnt]) => `<p style="padding:8px 0;border-bottom:1px solid #e2e8f0;"><strong>${escapeHtml(path)}</strong> — ${cnt} views</p>`).join('')
+            : '<p class="muted-center">No page views recorded yet.</p>';
+    }
 }
 
 function fillProfileForm(p) {
@@ -260,12 +309,12 @@ function fillProfileForm(p) {
     document.getElementById('statExperience').value = p.stat_experience || '';
     document.getElementById('statCgpa').value = p.stat_cgpa || '';
     document.getElementById('setAdminTitle').value = p.admin_title || 'AYOMIDE ADMIN';
-    document.getElementById('sidebarBrandName').textContent = p.admin_title || 'AYOMIDE ADMIN';
+    setTextIfExists('sidebarBrandName', p.admin_title || 'AYOMIDE ADMIN');
 }
 
 // ==================== CRUD ACTIONS ====================
 function bindCrudForms() {
-    document.getElementById('projectForm').addEventListener('submit', async (e) => {
+    document.getElementById('projectForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const tech = document.getElementById('projTech').value.split(',').map(s => s.trim()).filter(Boolean);
         const { error } = await sb.from('projects').insert({
@@ -278,7 +327,7 @@ function bindCrudForms() {
         if (!error) { e.target.reset(); showToast('Project added!'); loadAllDashboardData(); }
     });
 
-    document.getElementById('serviceForm').addEventListener('submit', async (e) => {
+    document.getElementById('serviceForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const { error } = await sb.from('services').insert({
             title: document.getElementById('srvTitle').value.trim(),
@@ -289,7 +338,7 @@ function bindCrudForms() {
         if (!error) { e.target.reset(); showToast('Service added!'); loadAllDashboardData(); }
     });
 
-    document.getElementById('clientForm').addEventListener('submit', async (e) => {
+    document.getElementById('clientForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const { error } = await sb.from('clients').insert({
             name: document.getElementById('cliName').value.trim(),
@@ -301,7 +350,7 @@ function bindCrudForms() {
         if (!error) { e.target.reset(); showToast('Client saved!'); loadAllDashboardData(); }
     });
 
-    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+    document.getElementById('profileForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const { error } = await sb.from('profile_settings').update({
             full_name: document.getElementById('profName').value.trim(),
@@ -317,12 +366,12 @@ function bindCrudForms() {
         if (!error) showToast('Profile updated!');
     });
 
-    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+    document.getElementById('settingsForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const title = document.getElementById('setAdminTitle').value.trim() || 'AYOMIDE ADMIN';
         const { error } = await sb.from('profile_settings').update({ admin_title: title }).eq('id', 1);
         if (!error) {
-            document.getElementById('sidebarBrandName').textContent = title;
+            setTextIfExists('sidebarBrandName', title);
             showToast('Settings saved!');
         }
     });
@@ -343,6 +392,7 @@ async function deleteRow(table, id) {
 
 function showToast(msg) {
     const t = document.getElementById('adminToast');
+    if (!t) return;
     t.textContent = msg;
     t.style.display = 'block';
     setTimeout(() => { t.style.display = 'none'; }, 2800);
@@ -351,4 +401,3 @@ function showToast(msg) {
 function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 }
-
