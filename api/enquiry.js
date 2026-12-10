@@ -9,12 +9,15 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Missing required fields' });
     }
 
-    const supabaseUrl = process.env.SUPABASE_URL;
+    const rawUrl = process.env.SUPABASE_URL;
     const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
 
-    if (!supabaseUrl || !supabaseKey) {
+    if (!rawUrl || !supabaseKey) {
         return res.status(500).json({ error: 'Supabase environment variables not configured' });
     }
+
+    // Strip whitespace, trailing slashes, and any accidental /rest/v1 suffix
+    const supabaseUrl = rawUrl.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
 
     try {
         const response = await fetch(`${supabaseUrl}/rest/v1/enquiries`, {
@@ -47,4 +50,3 @@ export default async function handler(req, res) {
         return res.status(500).json({ error: 'Failed to store enquiry' });
     }
 }
-
