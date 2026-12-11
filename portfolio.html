@@ -326,7 +326,6 @@
     </footer>
 
     <!-- ==================== SCRIPTS ==================== -->
-
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
     (function () {
@@ -341,10 +340,6 @@
             return String(str || '').replace(/[&<>"']/g, m => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
             }[m]));
-        }
-
-        function norm(str) {
-            return String(str || '').toLowerCase().replace(/\/+$/, '').trim();
         }
 
         function matchesFilter(category, filter) {
@@ -378,126 +373,10 @@
             const grid = document.querySelector('.portfolio-grid');
             if (!grid) return;
 
-            const existingTitles = new Set(
-                Array.from(grid.querySelectorAll('.portfolio-item h3')).map(el => norm(el.textContent))
-            );
-            const existingUrls = new Set(
-                Array.from(grid.querySelectorAll('.portfolio-item a[href]')).map(el => norm(el.getAttribute('href')))
-            );
-
-            const { data, error } = await sb
-                .from('projects')
-                .select('*')
-                .order('sort_order', { ascending: true })
-                .order('created_at', { ascending: false });
-
-            if (!error && Array.isArray(data) && data.length) {
-                const newItems = data.filter(p => {
-                    const titleKey = norm(p.title);
-                    const urlKey = norm(p.live_url);
-                    if (titleKey && existingTitles.has(titleKey)) return false;
-                    if (urlKey && existingUrls.has(urlKey)) return false;
-                    return true;
-                });
-
-                if (newItems.length) {
-                    const htmlToAppend = newItems.map((p, idx) => {
-                        const imgSrc = p.image_url || `project${(idx % 5) + 1}.jpg`;
-                        const techs = Array.isArray(p.tech_stack) && p.tech_stack.length
-                            ? p.tech_stack
-                            : ['HTML5', 'CSS3', 'JavaScript'];
-
-                        return `
-                            <div class="portfolio-item" data-category="${esc(p.category || 'portfolio')}">
-                                <div class="portfolio-image">
-                                    <img src="${esc(imgSrc)}" alt="${esc(p.title)}">
-                                    ${p.live_url ? `
-                                        <div class="portfolio-overlay">
-                                            <div class="portfolio-info">
-                                                <h3>${esc(p.title)}</h3>
-                                                <p>${esc(p.description || '')}</p>
-                                                <div class="portfolio-links">
-                                                    <a href="${esc(p.live_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-small">
-                                                        <i class="fas fa-external-link-alt"></i> Live Site
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-    (function () {
-        const SUPABASE_URL = 'https://zvgocvikuydtrsorztkv.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_xDigo1pgVAh3ZAcNgKieMA_slgiCWkb';
-        if (!window.supabase) return;
-
-        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        let activeFilter = 'all';
-
-        function esc(str) {
-            return String(str || '').replace(/[&<>"']/g, m => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[m]));
-        }
-
-        function cleanTitle(str) {
-            return String(str || '')
-                .toLowerCase()
-                .replace(/\b(portfolio|website|site|platform|showcase|academic|executive|personal)\b/g, ' ')
-                .replace(/[^a-z0-9\s]/g, ' ')
-                .replace(/\s+/g, ' ')
-                .trim();
-        }
-
-        function cleanUrl(url) {
-            return String(url || '')
-                .toLowerCase()
-                .replace(/^https?:\/\/(www\.)?/, '')
-                .replace(/\/+$/, '')
-                .trim();
-        }
-
-        function matchesFilter(category, filter) {
-            if (filter === 'all') return true;
-            const cat = String(category || '').toLowerCase().trim();
-            if (filter === 'portfolio') return cat === 'portfolio';
-            if (filter === 'website') return cat === 'website' || cat === 'web' || cat === 'business';
-            return cat === filter;
-        }
-
-        function applyFilterToDom() {
-            document.querySelectorAll('.portfolio-grid .portfolio-item').forEach(item => {
-                const cat = item.getAttribute('data-category') || '';
-                item.style.display = matchesFilter(cat, activeFilter) ? '' : 'none';
+            grid.querySelectorAll('.portfolio-item:not([data-project-id])').forEach(item => {
+                item.setAttribute('data-static', 'true');
             });
-        }
 
-        function bindFilters() {
-            const buttons = document.querySelectorAll('.portfolio-filters .filter-btn');
-            buttons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    buttons.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    activeFilter = btn.getAttribute('data-filter') || 'all';
-                    applyFilterToDom();
-                });
-            });
-        }
-
-        async function appendNewPortfolioProjects() {
-            const grid = document.querySelector('.portfolio-grid');
-            if (!grid) return;
-
-            const staticItems = Array.from(grid.querySelectorAll('.portfolio-item'));
-            staticItems.forEach(item => item.setAttribute('data-static', 'true'));
-
-            const existingTitles = new Set(
-                staticItems.map(item => cleanTitle(item.querySelector('h3')?.textContent)).filter(Boolean)
-            );
-            const existingUrls = new Set(
-                staticItems.flatMap(item =>
-                    Array.from(item.querySelectorAll('a[href]')).map(a => cleanUrl(a.getAttribute('href')))
-                ).filter(Boolean)
-            );
             const existingIds = new Set(
                 Array.from(grid.querySelectorAll('[data-project-id]')).map(el => el.getAttribute('data-project-id'))
             );
@@ -510,13 +389,10 @@
 
             if (!error && Array.isArray(data) && data.length) {
                 const newItems = data.filter(p => {
-                    if (!p || !p.id || existingIds.has(String(p.id))) return false;
-                    const tKey = cleanTitle(p.title);
-                    const uKey = cleanUrl(p.live_url);
-                    if (tKey && existingTitles.has(tKey)) return false;
-                    if (uKey && existingUrls.has(uKey)) return false;
-                    if (tKey) existingTitles.add(tKey);
-                    if (uKey) existingUrls.add(uKey);
+                    if (!p || !p.id) return false;
+                    const idStr = String(p.id);
+                    if (existingIds.has(idStr)) return false;
+                    existingIds.add(idStr);
                     return true;
                 });
 
@@ -570,6 +446,8 @@
     })();
     </script>
     <script src="js/script.js"></script>
+
+
 
 </body>
 </html>
