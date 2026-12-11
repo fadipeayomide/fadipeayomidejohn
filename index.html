@@ -460,6 +460,68 @@
     </footer>
 
     <!-- ==================== SCRIPTS ==================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+    const SUPABASE_URL = 'https://zvgocvikuydtrsorztkv.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_xDigo1pgVAh3ZAcNgKieMA_slgiCWkb';
+    if (!window.supabase) return;
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+    }
+
+    async function renderFeaturedProjects() {
+        const grid = document.querySelector('.featured-projects .projects-grid');
+        if (!grid) return;
+
+        const { data, error } = await sb
+            .from('projects')
+            .select('*')
+            .order('sort_order', { ascending: true })
+            .order('created_at', { ascending: false })
+            .limit(3);
+
+        if (error || !Array.isArray(data) || data.length === 0) return;
+
+        grid.innerHTML = data.map((p, idx) => {
+            const imgSrc = p.image_url || `project${(idx % 3) + 1}.jpg`;
+            const techs = Array.isArray(p.tech_stack) && p.tech_stack.length
+                ? p.tech_stack
+                : ['HTML5', 'CSS3', 'JavaScript', 'Vercel'];
+
+            return `
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="${esc(imgSrc)}" alt="${esc(p.title)}">
+                        ${p.live_url ? `
+                            <div class="project-overlay">
+                                <a href="${esc(p.live_url)}" target="_blank" rel="noopener noreferrer" class="project-link">Visit Live Site</a>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="project-info">
+                        <h3>${esc(p.title)}</h3>
+                        <p>${esc(p.description || '')}</p>
+                        <div class="project-tech">
+                            ${techs.map(t => `<span>${esc(t)}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderFeaturedProjects);
+})();
+</script>
+
+    
     <script src="js/script.js"></script>
 </body>
 </html>
