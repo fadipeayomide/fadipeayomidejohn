@@ -38,21 +38,15 @@
     <!-- ==================== GOOGLE SITE VERIFICATION ==================== -->
     <meta name="google-site-verification" content="OirScTW4N5eS2By8khCmUti4T1D_yWtkZtPbvmzILoY" />
     <!-- ==================== ROBOTS & VERIFICATION ==================== -->
-   
     <meta name="msvalidate.01" content="FD6781E6972EBFEEEF2AF18F49D7FA8B" />
 
-<!-- ==================== PWA ==================== -->
-
+    <!-- ==================== PWA ==================== -->
     <link rel="manifest" href="/manifest.json">
-
-<meta name="theme-color" content="#1a2a6c">
-
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Fadipe Portfolio">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-
-<link rel="apple-touch-icon" href="/logo-192.jpg">
-    
+    <meta name="theme-color" content="#007bff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Fadipe Portfolio">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="/logo-192.jpg">
 
     <!-- ==================== STRUCTURED DATA (JSON-LD) ==================== -->
     <script type="application/ld+json">
@@ -106,10 +100,9 @@
     }
     </script>
 
-    <!-- ==================== FAVICON & THEME ==================== -->
+    <!-- ==================== FAVICON ==================== -->
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="theme-color" content="#007bff">
 
     <!-- ==================== PERFORMANCE & SECURITY ==================== -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -123,16 +116,22 @@
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <!-- ==================== THREE.JS IMPORT MAP ==================== -->
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"
+      }
+    }
+    </script>
+
     <!-- ==================== GOOGLE ANALYTICS ==================== -->
-   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NX5JQ66B"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-
-
-
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NX5JQ66B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
 </head>
 <body>
     <!-- ==================== NAVIGATION ==================== -->
@@ -140,7 +139,7 @@
         <div class="container">
             <div class="logo">
                 <a href="index.html">
-                    <i class="fas fa-code"></i> Ayomide
+                    <i class="fas fa-code" aria-hidden="true"></i> Ayomide
                 </a>
             </div>
             <ul class="nav-links">
@@ -159,7 +158,9 @@
     </nav>
 
     <!-- ==================== HERO SECTION ==================== -->
-    <section class="hero">
+    <section class="hero" id="hero">
+        <canvas id="frontend-3d-canvas" aria-hidden="true"></canvas>
+        <div class="hero-scrim" aria-hidden="true"></div>
         <div class="container">
             <div class="hero-content">
                 <h1 class="hero-title">
@@ -167,15 +168,15 @@
                 </h1>
                 <p class="hero-subtitle">Web Developer | Building Clean, Modern & Responsive Websites</p>
                 <p class="hero-description">
-                    Computer Engineering graduate (Distinction) and Web Developer helping professionals, 
+                    Computer Engineering graduate (Distinction) and Web Developer helping professionals,
                     businesses, and organizations stand out online with fast, mobile-first websites.
                 </p>
                 <div class="hero-buttons">
                     <a href="portfolio.html" class="btn btn-primary">
-                        <i class="fas fa-briefcase"></i> View My Work
+                        <i class="fas fa-briefcase" aria-hidden="true"></i> View My Work
                     </a>
                     <a href="contact.html" class="btn btn-secondary">
-                        <i class="fas fa-envelope"></i> Get In Touch
+                        <i class="fas fa-envelope" aria-hidden="true"></i> Get In Touch
                     </a>
                 </div>
             </div>
@@ -214,9 +215,8 @@
                 <h2>Featured Projects</h2>
                 <p class="section-subtitle">Real websites I have designed, built, and deployed</p>
             </div>
-            
+
             <div class="projects-grid">
-                <!-- Project 1 -->
                 <div class="project-card">
                     <div class="project-image">
                         <img src="project1.jpg" alt="Fadipe Funmilayo Portfolio Website">
@@ -236,7 +236,6 @@
                     </div>
                 </div>
 
-                <!-- Project 2 -->
                 <div class="project-card">
                     <div class="project-image">
                         <img src="project2.jpg" alt="Adebiyi Damilola Abraham Portfolio Website">
@@ -256,7 +255,6 @@
                     </div>
                 </div>
 
-                <!-- Project 3 -->
                 <div class="project-card">
                     <div class="project-image">
                         <img src="project3.jpg" alt="Fadipe Ayomide John Engineering Portfolio">
@@ -290,11 +288,11 @@
                 <h2>What I Offer</h2>
                 <p class="section-subtitle">Professional web development services</p>
             </div>
-            
+
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-paint-brush"></i>
+                        <i class="fas fa-paint-brush" aria-hidden="true"></i>
                     </div>
                     <h3>Website Design</h3>
                     <p>Custom, responsive websites and personal portfolios tailored to your goals</p>
@@ -302,7 +300,7 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-sync-alt"></i>
+                        <i class="fas fa-sync-alt" aria-hidden="true"></i>
                     </div>
                     <h3>Website Redesign</h3>
                     <p>Modernize outdated websites for better speed, clarity, and mobile experience</p>
@@ -310,7 +308,7 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-globe"></i>
+                        <i class="fas fa-globe" aria-hidden="true"></i>
                     </div>
                     <h3>Deployment & SEO Setup</h3>
                     <p>Live deployment on Vercel or Netlify with search engine optimization</p>
@@ -318,7 +316,7 @@
 
                 <div class="service-card">
                     <div class="service-icon">
-                        <i class="fas fa-tools"></i>
+                        <i class="fas fa-tools" aria-hidden="true"></i>
                     </div>
                     <h3>Website Maintenance</h3>
                     <p>Ongoing content updates, bug fixes, and performance improvements</p>
@@ -341,35 +339,35 @@
 
             <div class="skills-grid">
                 <div class="skill-item">
-                    <i class="fab fa-html5"></i>
+                    <i class="fab fa-html5" aria-hidden="true"></i>
                     <h4>HTML5</h4>
                 </div>
                 <div class="skill-item">
-                    <i class="fab fa-css3-alt"></i>
+                    <i class="fab fa-css3-alt" aria-hidden="true"></i>
                     <h4>CSS3</h4>
                 </div>
                 <div class="skill-item">
-                    <i class="fab fa-js"></i>
+                    <i class="fab fa-js" aria-hidden="true"></i>
                     <h4>JavaScript</h4>
                 </div>
                 <div class="skill-item">
-                    <i class="fab fa-git-alt"></i>
+                    <i class="fab fa-git-alt" aria-hidden="true"></i>
                     <h4>Git</h4>
                 </div>
                 <div class="skill-item">
-                    <i class="fab fa-github"></i>
+                    <i class="fab fa-github" aria-hidden="true"></i>
                     <h4>GitHub</h4>
                 </div>
                 <div class="skill-item">
-                    <i class="fas fa-cloud-upload-alt"></i>
+                    <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i>
                     <h4>Vercel & Netlify</h4>
                 </div>
                 <div class="skill-item">
-                    <i class="fas fa-mobile-alt"></i>
+                    <i class="fas fa-mobile-alt" aria-hidden="true"></i>
                     <h4>Responsive Design</h4>
                 </div>
                 <div class="skill-item">
-                    <i class="fas fa-search"></i>
+                    <i class="fas fa-search" aria-hidden="true"></i>
                     <h4>Technical SEO</h4>
                 </div>
             </div>
@@ -389,13 +387,11 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <!-- Footer Section 1 -->
                 <div class="footer-section">
                     <h4>Fadipe Ayomide</h4>
                     <p>Web Developer | Creating Modern, Responsive Websites & Portfolios</p>
                 </div>
 
-                <!-- Footer Section 2 -->
                 <div class="footer-section">
                     <h4>Quick Links</h4>
                     <ul>
@@ -407,62 +403,225 @@
                     </ul>
                 </div>
 
-                <!-- Footer Section 3 -->
                 <div class="footer-section">
                     <h4>Contact Info</h4>
                     <ul>
                         <li>
                             <a href="mailto:fadipeayomide17@gmail.com">
-                                <i class="fas fa-envelope"></i> Email
+                                <i class="fas fa-envelope" aria-hidden="true"></i> Email
                             </a>
                         </li>
                         <li>
                             <a href="https://wa.me/2349033212713" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-whatsapp"></i> WhatsApp
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
                             </a>
                         </li>
                         <li>
                             <a href="https://www.linkedin.com/in/fadipe-ayomide-oo1" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-linkedin"></i> LinkedIn
+                                <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
                             </a>
                         </li>
                     </ul>
                 </div>
 
-                <!-- Footer Section 4 -->
                 <div class="footer-section">
                     <h4>Follow Me</h4>
                     <div class="social-links">
                         <a href="https://x.com/Fadipeayomidej" target="_blank" rel="noopener noreferrer" title="X (Twitter)">
-                            <i class="fab fa-twitter"></i>
+                            <i class="fab fa-twitter" aria-hidden="true"></i>
                         </a>
-                         <a href="https://www.instagram.com/fadipeayomidej" target="_blank" rel="noopener noreferrer" title="Instagram">
-                            <i class="fab fa-instagram"></i>
+                        <a href="https://www.instagram.com/fadipeayomidej" target="_blank" rel="noopener noreferrer" title="Instagram">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
                         </a>
                         <a href="https://www.linkedin.com/in/fadipe-ayomide-oo1" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-                            <i class="fab fa-linkedin"></i>
+                            <i class="fab fa-linkedin" aria-hidden="true"></i>
                         </a>
                         <a href="https://github.com/fadmide0001-svg" target="_blank" rel="noopener noreferrer" title="GitHub">
-                            <i class="fab fa-github"></i>
+                            <i class="fab fa-github" aria-hidden="true"></i>
                         </a>
                         <a href="https://ayomide-fadipe.vercel.app" target="_blank" rel="noopener noreferrer" title="Engineering Portfolio">
-                            <i class="fas fa-globe"></i>
+                            <i class="fas fa-globe" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
             </div>
 
-            <!-- Footer Bottom -->
             <div class="footer-bottom">
                 <p>&copy; 2026 Fadipe Ayomide John. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
-    <!-- ==================== SCRIPTS ==================== -->
+    <!-- ==================== FRONTEND WIREFRAME 3D SCENE (DEFERRED AFTER LOAD) ==================== -->
+    <script type="module">
+        import * as THREE from 'three';
 
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const canvas = document.getElementById('frontend-3d-canvas');
+        const hero = document.getElementById('hero');
+
+        function initFrontendWireframe3D() {
+            if (!canvas || !hero || prefersReducedMotion) return;
+
+            try {
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(
+                    45,
+                    hero.clientWidth / Math.max(hero.clientHeight, 1),
+                    0.1,
+                    100
+                );
+                camera.position.set(0, 0, 6.2);
+
+                const renderer = new THREE.WebGLRenderer({
+                    canvas,
+                    alpha: true,
+                    antialias: true,
+                    powerPreference: 'high-performance'
+                });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.setSize(hero.clientWidth, hero.clientHeight);
+
+                const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                const primaryLineColor = isDark ? 0x4da3ff : 0xffffff;
+                const accentNodeColor = 0xffd700;
+
+                const uiAssembly = new THREE.Group();
+                uiAssembly.position.set(window.innerWidth > 900 ? 1.15 : 0, 0.1, -0.4);
+
+                const gridHelper = new THREE.GridHelper(4.4, 8, primaryLineColor, primaryLineColor);
+                gridHelper.rotation.x = Math.PI * 0.42;
+                gridHelper.position.set(0, -0.55, -0.5);
+                gridHelper.material.transparent = true;
+                gridHelper.material.opacity = isDark ? 0.22 : 0.18;
+                uiAssembly.add(gridHelper);
+
+                const frameMat = new THREE.LineBasicMaterial({
+                    color: primaryLineColor,
+                    transparent: true,
+                    opacity: isDark ? 0.42 : 0.34
+                });
+
+                const makeWireRect = (w, h, zPos, rotX = 0, rotY = 0) => {
+                    const geo = new THREE.EdgesGeometry(new THREE.PlaneGeometry(w, h));
+                    const lines = new THREE.LineSegments(geo, frameMat);
+                    lines.position.z = zPos;
+                    lines.rotation.set(rotX, rotY, 0);
+                    return lines;
+                };
+
+                const outerViewport = makeWireRect(3.2, 2.1, 0.2, -0.12, -0.22);
+                const heroBlock = makeWireRect(1.35, 0.85, 0.55, -0.1, -0.18);
+                heroBlock.position.set(-0.68, 0.28, 0.55);
+
+                const cardSlotA = makeWireRect(0.85, 0.65, 0.75, -0.08, -0.15);
+                cardSlotA.position.set(0.78, 0.38, 0.75);
+
+                const cardSlotB = makeWireRect(1.85, 0.55, 0.45, -0.14, -0.2);
+                cardSlotB.position.set(0.15, -0.48, 0.45);
+
+                uiAssembly.add(outerViewport, heroBlock, cardSlotA, cardSlotB);
+
+                const nodeCoords = [
+                    [-1.6, 1.05, 0.2],
+                    [1.6, 1.05, 0.2],
+                    [-1.6, -1.05, 0.2],
+                    [1.6, -1.05, 0.2],
+                    [-0.68, 0.28, 0.55],
+                    [0.78, 0.38, 0.75],
+                    [0.15, -0.48, 0.45]
+                ];
+
+                const nodeGeo = new THREE.OctahedronGeometry(0.065, 0);
+                const nodeMat = new THREE.MeshBasicMaterial({
+                    color: accentNodeColor,
+                    transparent: true,
+                    opacity: 0.85
+                });
+
+                const nodes = nodeCoords.map(([x, y, z]) => {
+                    const m = new THREE.Mesh(nodeGeo, nodeMat);
+                    m.position.set(x, y, z);
+                    uiAssembly.add(m);
+                    return m;
+                });
+
+                scene.add(uiAssembly);
+
+                let targetX = 0;
+                let targetY = 0;
+                let currentX = 0;
+                let currentY = 0;
+
+                hero.addEventListener('pointermove', (e) => {
+                    const rect = hero.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+                    targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+                }, { passive: true });
+
+                window.addEventListener('resize', () => {
+                    const w = hero.clientWidth;
+                    const h = Math.max(hero.clientHeight, 1);
+                    camera.aspect = w / h;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(w, h);
+                    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                    uiAssembly.position.x = w > 900 ? 1.15 : 0;
+                }, { passive: true });
+
+                let isActive = true;
+                let rafId = null;
+
+                const observer = new IntersectionObserver((entries) => {
+                    isActive = entries[0].isIntersecting && !document.hidden;
+                    if (isActive && !rafId) animate();
+                }, { threshold: 0.05 });
+                observer.observe(hero);
+
+                document.addEventListener('visibilitychange', () => {
+                    isActive = !document.hidden;
+                    if (isActive && !rafId) animate();
+                });
+
+                const clock = new THREE.Clock();
+
+                function animate() {
+                    if (!isActive) {
+                        rafId = null;
+                        return;
+                    }
+                    rafId = requestAnimationFrame(animate);
+
+                    const t = clock.getElapsedTime();
+                    currentX += (targetX - currentX) * 0.05;
+                    currentY += (targetY - currentY) * 0.05;
+
+                    uiAssembly.rotation.y = Math.sin(t * 0.45) * 0.14 + currentX * 0.28;
+                    uiAssembly.rotation.x = Math.cos(t * 0.35) * 0.06 - currentY * 0.18;
+                    uiAssembly.position.y = 0.1 + Math.sin(t * 1.1) * 0.08;
+
+                    nodes.forEach((node, idx) => {
+                        node.rotation.y = t * 1.4 + idx;
+                    });
+
+                    renderer.render(scene, camera);
+                }
+
+                animate();
+            } catch (err) {
+                canvas.style.display = 'none';
+                console.warn('Frontend 3D canvas skipped:', err);
+            }
+        }
+
+        if (document.readyState === 'complete') {
+            initFrontendWireframe3D();
+        } else {
+            window.addEventListener('load', initFrontendWireframe3D, { once: true });
+        }
+    </script>
 
     <script src="js/script.js"></script>
-
 </body>
 </html>
