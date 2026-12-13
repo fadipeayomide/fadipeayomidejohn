@@ -1,722 +1,152 @@
+/* ============================================================
+   FADIPE AYOMIDE PORTFOLIO - RESPONSIVE STYLES
+   ============================================================ */
 
-/* ==================== DARK MODE SUPPORT ==================== */
-
-@media (prefers-color-scheme: dark) {
-
-    /* ==================== DARK MODE VARIABLES ==================== */
-
-    :root {
-        color-scheme: dark;
-
-        --primary-color: #4da3ff;
-        --secondary-color: #b8c0cc;
-        --success-color: #4ade80;
-        --danger-color: #ff7070;
-
-        --dark-color: #f5f7fa;
-        --light-color: #252b36;
-        --white-color: #1b2029;
-
-        --text-color: #e4e9f0;
-        --border-color: #3c4655;
-        --shadow-color: rgba(0, 0, 0, 0.35);
-
-        --box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
-        --box-shadow-hover: 0 5px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    /* ==================== GLOBAL STYLES ==================== */
-
-    body {
-        background-color: #151922;
-        color: #e4e9f0;
-    }
-
-    h1, h2, h3, h4, h5, h6 {
-        color: #f5f7fa;
-    }
-
-    p, li, span, label {
-        color: inherit;
-    }
-
-    a {
-        color: #6db5ff;
-    }
-
-    a:hover {
-        color: #a3d2ff;
-    }
-
-    ::selection {
-        background-color: #2878c7;
-        color: #ffffff;
-    }
-
-    /* ==================== NAVIGATION ==================== */
-
-    .navbar {
-        background-color: #1b2029;
-        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
-    }
-
-    .logo a {
-        color: #6db5ff;
-    }
-
-    .nav-links a {
-        color: #e4e9f0;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-        color: #6db5ff;
-    }
-
-    .hamburger span {
-        background-color: #e4e9f0;
-    }
-
-    /* ==================== HERO & PAGE HEADER ==================== */
-
-    .hero,
-    .page-header,
-    .cta {
-        background: linear-gradient(135deg, #1a2745 0%, #30234a 100%);
-        color: #ffffff;
-    }
-
-    .hero h1,
-    .hero h2,
-    .hero h3,
-    .hero p,
-    .hero-subtitle,
-    .hero-description,
-    .page-header h1,
-    .page-header p,
-    .cta h2,
-    .cta p {
-        color: #ffffff;
-    }
-
-    .highlight {
-        color: #ffd700;
-    }
-
-    /* ==================== GENERAL SECTIONS ==================== */
-
-    .stats,
-    .services-preview,
-    .portfolio-filters,
-    .experience-section,
-    .soft-skills,
-    .why-contact,
-    .response-time,
-    .process-section,
-    .why-me,
-    .testimonials-preview,
-    .comparison-section {
-        background-color: #202631;
-    }
-
-    .featured-projects,
-    .skills-preview,
-    .portfolio-grid-section,
-    .about-section,
-    .services-detail,
-    .contact-section,
-    .faq-section,
-    .technical-skills,
-    .goals-section,
-    .interests-section,
-    .project-categories {
-        background-color: #151922;
-    }
-
-    .section-header h2,
-    .contact-info h2,
-    .contact-form-wrapper h2,
-    .contact-details h3,
-    .contact-social h3,
-    .service-detail-content h2,
-    .service-detail-content h3,
-    .about-content h2,
-    .about-content h3 {
-        color: #f5f7fa;
-    }
-
-    .section-subtitle {
-        color: #b8c0cc;
-    }
-
-    /* ==================== CARDS ==================== */
-
-    .stat-card,
-    .project-card,
-    .service-card,
-    .testimonial-card,
-    .why-contact-card,
-    .process-card,
-    .soft-skill-card,
-    .why-me-card,
-    .portfolio-item,
-    .stats-item,
-    .category-card,
-    .timeline-content,
-    .skill-card,
-    .goal-card,
-    .faq-item,
-    .contact-form-wrapper,
-    .contact-info,
+@media (max-width: 1024px) {
+    .hero .container,
+    .contact-grid,
     .service-detail-item,
-    .service-pricing,
-    .social-btn,
-    .benefit-card,
-    .why-choose-card,
-    .step-card {
-        background-color: #1f2631;
-        border-color: #3c4655;
-        color: #e4e9f0;
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
     }
 
-    /* ==================== CARD HEADINGS ==================== */
-
-    .stat-card h3,
-    .project-info h3,
-    .service-card h3,
-    .testimonial-author h4,
-    .contact-details h3,
-    .why-contact-card h3,
-    .process-card h3,
-    .portfolio-content h3,
-    .stats-item h3,
-    .category-card h3,
-    .timeline-content h3,
-    .skill-card h3,
-    .soft-skill-card h3,
-    .goal-card h3,
-    .why-me-card h3 {
-        color: #f5f7fa;
-    }
-
-    /* ==================== CARD PARAGRAPHS ==================== */
-
-    .stat-card p,
-    .project-info p,
-    .service-card p,
-    .testimonial-text,
-    .testimonial-author p,
-    .contact-info > p,
-    .contact-details p,
-    .contact-social > p,
-    .why-contact-card p,
-    .process-card p,
-    .portfolio-content p,
-    .stats-item p,
-    .category-card p,
-    .timeline-content p,
-    .skill-card p,
-    .soft-skill-card p,
-    .goal-card p,
-    .why-me-card p,
-    .price-info,
-    .section-subtitle {
-        color: #b8c0cc;
-    }
-
-    /* ==================== PROJECTS & PORTFOLIO ==================== */
-
-    .project-info,
-    .portfolio-content {
-        background-color: #1f2631;
-    }
-
-    .project-tech span,
-    .portfolio-tech span {
-        background-color: #29384b;
-        color: #80bdff;
-    }
-
-    .project-overlay {
-        background-color: rgba(0, 91, 180, 0.95);
-    }
-
-    .portfolio-overlay {
-        background: linear-gradient(
-            135deg,
-            rgba(44, 74, 155, 0.97) 0%,
-            rgba(87, 49, 133, 0.97) 100%
-        );
-    }
-
-    .portfolio-info,
-    .portfolio-info h3,
-    .portfolio-info p {
-        color: #ffffff;
-    }
-
-    .portfolio-image {
-        background-color: #252b36;
-    }
-
-    /* ==================== SKILLS ==================== */
-
-    .skill-item {
-        background-color: #252b36;
-        color: #e4e9f0;
-    }
-
-    .skill-item h4 {
-        color: #f5f7fa;
-    }
-
-    .skill-item i,
-    .skill-card i,
-    .soft-skill-card i,
-    .why-me-card i,
-    .category-card i {
-        color: #6db5ff;
-    }
-
-    .skill-item:hover,
-    .skill-card:hover {
-        background-color: #1768b5;
-        color: #ffffff;
-    }
-
-    .skill-item:hover h4,
-    .skill-item:hover i,
-    .skill-card:hover h3,
-    .skill-card:hover p,
-    .skill-card:hover i {
-        color: #ffffff;
-    }
-
-    /* ==================== BUTTONS ==================== */
-
-    .btn-primary,
-    .btn-submit {
-        background-color: #1768b5;
-        border-color: #1768b5;
-        color: #ffffff;
-    }
-
-    .btn-primary:hover,
-    .btn-submit:hover {
-        background-color: #0d5295;
-        border-color: #0d5295;
-        color: #ffffff;
-    }
-
-    .btn-secondary {
-        background-color: transparent;
-        color: #80bdff;
-        border-color: #6db5ff;
-    }
-
-    .btn-secondary:hover {
-        background-color: #1768b5;
-        border-color: #1768b5;
-        color: #ffffff;
-    }
-
-    .btn-light {
-        background-color: #e9edf3;
-        border-color: #e9edf3;
-        color: #151922;
-    }
-
-    .btn-light:hover {
-        background-color: #ffffff;
-        color: #151922;
-    }
-
-    /* ==================== CONTACT SECTION ==================== */
-
-    .contact-info,
-    .contact-form-wrapper {
-        background-color: #1f2631;
-    }
-
-    .contact-item {
-        border-bottom-color: #3c4655;
-    }
-
-    .contact-social {
-        border-top-color: #3c4655;
-    }
-
-    .contact-details a {
-        color: #80bdff;
-    }
-
-    .contact-details a:hover {
-        color: #b5dcff;
-    }
-
-    .social-btn {
-        background-color: #252d39;
-        border-color: #465365;
-        color: #e4e9f0;
-    }
-
-    .social-btn:hover {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: #ffffff;
-    }
-
-    .contact-icon {
-        color: #ffffff;
-    }
-
-    /* ==================== CONTACT FORM ==================== */
-
-    .form-group label,
-    .checkbox-label {
-        color: #e4e9f0;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-        background-color: #151922;
-        color: #f5f7fa;
-        border-color: #465365;
-    }
-
-    .form-group input::placeholder,
-    .form-group textarea::placeholder {
-        color: #a0aaba;
-        opacity: 1;
-    }
-
-    .form-group select option {
-        background-color: #1f2631;
-        color: #f5f7fa;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-        background-color: #202938;
-        color: #ffffff;
-        border-color: #6db5ff;
-        outline-color: #6db5ff;
-        box-shadow: 0 0 0 4px rgba(77, 163, 255, 0.15);
-    }
-
-    .checkbox-label a {
-        color: #80bdff;
-    }
-
-    .form-info {
-        color: #b8c0cc;
-        border-top-color: #3c4655;
-    }
-
-    .error-message {
-        color: #ff8585;
-    }
-
-    .success-message {
-        background: #173d2b;
-        border-color: #35b66a;
-        color: #b7f5ce;
-    }
-
-    .success-message h3,
-    .success-message p {
-        color: #b7f5ce;
-    }
-
-    .success-message i {
-        color: #4ade80;
-    }
-
-    /* ==================== SERVICES ==================== */
-
-    .service-detail-item {
-        background-color: #1f2631;
-    }
-
-    .service-detail-content h2,
-    .service-detail-content h3 {
-        color: #f5f7fa;
-    }
-
-    .service-detail-content > p,
-    .service-list li {
-        color: #d0d7e2;
-    }
-
-    .service-detail-content h2 i,
-    .service-list i {
-        color: #6db5ff;
-    }
-
-    .service-pricing {
-        background-color: #252d39;
-        border-left-color: #6db5ff;
-    }
-
-    .price-tag {
-        color: #e4e9f0;
-    }
-
-    .price-tag strong {
-        color: #6db5ff;
-    }
-
-    /* ==================== PROCESS & FAQ ==================== */
-
-    .faq-item {
-        background-color: #1f2631;
-    }
-
-    .faq-question {
-        background-color: #252d39;
-        color: #f5f7fa;
-    }
-
-    .faq-question:hover,
-    .faq-item.active .faq-question {
-        background: linear-gradient(135deg, #405ca8 0%, #633e91 100%);
-        color: #ffffff;
-    }
-
-    .faq-answer {
-        background-color: #1f2631;
-        color: #e4e9f0;
-        border-top-color: #3c4655;
-    }
-
-    .faq-answer p {
-        color: #d0d7e2;
-    }
-
-    .process-card h3 {
-        color: #f5f7fa;
-    }
-
-    /* ==================== COMPARISON TABLE ==================== */
-
-    .comparison-table {
-        background-color: #1f2631;
-    }
-
-    .comparison-table thead {
-        background: linear-gradient(135deg, #405ca8 0%, #633e91 100%);
-        color: #ffffff;
-    }
-
-    .comparison-table th {
-        color: #ffffff;
-    }
-
-    .comparison-table td {
-        color: #d0d7e2;
-        border-bottom-color: #3c4655;
-    }
-
-    .comparison-table tbody tr:hover {
-        background-color: #293443;
-    }
-
-    .comparison-table .text-success {
-        color: #4ade80;
-    }
-
-    .comparison-table .fa-times {
-        color: #a0aaba;
+    .hero-image {
+        text-align: center;
     }
 
-    /* ==================== PORTFOLIO FILTERS ==================== */
-
-    .filter-btn {
-        background-color: #252d39;
-        color: #e4e9f0;
-        border-color: #465365;
-    }
-
-    .filter-btn:hover {
-        background-color: #1768b5;
-        border-color: #1768b5;
-        color: #ffffff;
-    }
-
-    .filter-btn.active {
-        background: linear-gradient(135deg, #405ca8 0%, #633e91 100%);
-        color: #ffffff;
-    }
-
-    /* ==================== ABOUT & EXPERIENCE ==================== */
-
-    .about-content h2,
-    .about-content h3 {
-        color: #f5f7fa;
-    }
-
-    .about-content p,
-    .skill-item-text {
-        color: #d0d7e2;
-    }
-
-    .skill-item-text i {
-        color: #6db5ff;
-    }
-
-    .timeline-content {
-        background-color: #1f2631;
-    }
-
-    .timeline-content h3 {
-        color: #f5f7fa;
-    }
-
-    .timeline-content p {
-        color: #b8c0cc;
-    }
-
-    .timeline-date {
-        color: #ffffff;
-    }
-
-    /* ==================== GOALS & INTERESTS ==================== */
-
-    .goal-card {
-        background-color: #252d39;
-    }
-
-    .goal-card h3 {
-        color: #f5f7fa;
-    }
-
-    .goal-card p {
-        color: #b8c0cc;
-    }
-
-    .goal-number {
-        color: #6db5ff;
-    }
-
-    .interest-card {
-        background: linear-gradient(135deg, #283b72 0%, #50316f 100%);
-        color: #ffffff;
+    .contact-info {
+        position: static;
+        top: auto;
     }
 
-    .interest-card h3,
-    .interest-card p,
-    .interest-card i {
-        color: #ffffff;
+    .service-detail-item:nth-child(even) {
+        direction: ltr;
     }
 
-    /* ==================== TESTIMONIALS ==================== */
-
-    .testimonial-text {
-        color: #d0d7e2;
-    }
-
-    .testimonial-author h4 {
-        color: #f5f7fa;
-    }
-
-    .stars i {
-        color: #ffc107;
+    .service-list,
+    .skills-list {
+        grid-template-columns: 1fr;
     }
 
-    /* ==================== FOOTER ==================== */
-
-    .footer {
-        background-color: #0e1219;
-        color: #e4e9f0;
-        border-top: 1px solid #3c4655;
+    .portfolio-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: var(--spacing-lg);
     }
 
-    .footer-section h4 {
-        color: #ffffff;
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
+}
 
-    .footer-section p,
-    .footer-section a,
-    .footer-bottom {
-        color: #d0d7e2;
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
     }
 
-    .footer-section a:hover {
-        color: #6db5ff;
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--white-color);
+        padding: var(--spacing-lg);
+        box-shadow: var(--box-shadow);
+        gap: var(--spacing-md);
     }
 
-    .social-links a {
-        background-color: rgba(255, 255, 255, 0.1);
-        color: #ffffff;
+    .nav-links.active {
+        display: flex;
     }
 
-    .social-links a:hover {
-        background-color: #1768b5;
-        color: #ffffff;
+    .hero {
+        padding: 72px var(--spacing-lg);
+        min-height: auto;
     }
 
-    .footer-bottom {
-        border-top-color: #3c4655;
+    .hero-content h1 {
+        font-size: 36px;
     }
 
-    /* ==================== UTILITY CLASSES ==================== */
-
-    .text-primary {
-        color: #6db5ff !important;
+    .contact-section,
+    .services-detail,
+    .portfolio-grid-section,
+    .about-section {
+        padding: var(--spacing-xl) var(--spacing-lg);
     }
 
-    .text-secondary {
-        color: #b8c0cc !important;
+    .social-links-large,
+    .why-contact-grid,
+    .response-grid,
+    .process-grid,
+    .stats-grid,
+    .categories-grid,
+    .soft-skills-grid,
+    .goals-grid,
+    .why-me-grid,
+    .interests-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-lg);
     }
 
-    .text-white {
-        color: #ffffff !important;
+    .about-image {
+        order: -1;
     }
+}
 
-    .bg-light {
-        background-color: #252b36 !important;
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 28px;
     }
 
-    .bg-white {
-        background-color: #1f2631 !important;
+    .hero-buttons .btn {
+        width: 100%;
+        justify-content: center;
     }
-
-    /* ==================== SCROLLBAR ==================== */
 
-    ::-webkit-scrollbar-track {
-        background: #1b2029;
+    .contact-section,
+    .services-detail,
+    .portfolio-grid-section,
+    .about-section {
+        padding: var(--spacing-lg) var(--spacing-md);
     }
 
-    ::-webkit-scrollbar-thumb {
-        background: #4da3ff;
+    .social-links-large,
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-sm);
     }
 
-    ::-webkit-scrollbar-thumb:hover {
-        background: #80bfff;
+    .why-contact-grid,
+    .response-grid,
+    .process-grid,
+    .portfolio-grid,
+    .categories-grid,
+    .soft-skills-grid,
+    .goals-grid,
+    .why-me-grid,
+    .interests-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
     }
 
-    /* ==================== ACCESSIBILITY ==================== */
-
-    button:focus-visible,
-    a:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible {
-        outline: 2px solid #80bdff;
-        outline-offset: 3px;
+    .page-header {
+        padding: 36px var(--spacing-md);
     }
 
-    /* ==================== DETAILS / SUMMARY ==================== */
-
-    details {
-        background-color: #1f2631;
-        color: #e4e9f0;
-        border-color: #3c4655;
+    .page-header h1 {
+        font-size: 24px;
     }
+}
 
-    details p {
-        color: #b8c0cc;
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
-
 }
