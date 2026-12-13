@@ -9,22 +9,24 @@ document.addEventListener('DOMContentLoaded', function() {
     const navLinks = document.querySelector('.nav-links');
     const navItems = document.querySelectorAll('.nav-links a');
 
-    if (hamburger && navLinks) {
+    // Toggle mobile menu
+    if (hamburger) {
         hamburger.addEventListener('click', function() {
             hamburger.classList.toggle('active');
             navLinks.classList.toggle('active');
         });
     }
 
+    // Close menu when a link is clicked
     navItems.forEach(item => {
         item.addEventListener('click', function() {
-            if (hamburger) hamburger.classList.remove('active');
-            if (navLinks) navLinks.classList.remove('active');
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
         });
     });
 
+    // Close menu when clicking outside
     document.addEventListener('click', function(event) {
-        if (!navLinks || !hamburger) return;
         const isClickInsideNav = navLinks.contains(event.target);
         const isClickInsideHamburger = hamburger.contains(event.target);
 
@@ -53,11 +55,9 @@ document.addEventListener('DOMContentLoaded', function() {
 // ==================== SMOOTH SCROLL ====================
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
-        const href = this.getAttribute('href');
-        if (!href || href === '#') return;
-        const target = document.querySelector(href);
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
         if (target) {
-            e.preventDefault();
             target.scrollIntoView({
                 behavior: 'smooth',
                 block: 'start'
@@ -81,6 +81,7 @@ const observer = new IntersectionObserver(function(entries) {
     });
 }, observerOptions);
 
+// Observe all cards and sections
 document.addEventListener('DOMContentLoaded', function() {
     const animateElements = document.querySelectorAll(
         '.project-card, .service-card, .skill-item, .testimonial-card, .stat-card'
@@ -100,9 +101,11 @@ document.addEventListener('DOMContentLoaded', function() {
             button.addEventListener('click', function() {
                 const filterValue = this.getAttribute('data-filter');
 
+                // Update active button
                 filterButtons.forEach(btn => btn.classList.remove('active'));
                 this.classList.add('active');
 
+                // Filter items
                 portfolioItems.forEach(item => {
                     if (filterValue === 'all') {
                         item.style.display = 'block';
@@ -136,7 +139,7 @@ const EMAILJS_CONFIG = {
 
 const submissionLimiter = {
     lastSubmissionTime: 0,
-    minInterval: 3000,
+    minInterval: 3000, // 3 seconds minimum between submissions
 
     canSubmit: function() {
         const now = Date.now();
@@ -160,8 +163,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
+            // Clear previous errors
             clearErrors();
 
+            // Get form values
             const name = document.getElementById('name').value.trim();
             const email = document.getElementById('email').value.trim();
             const phone = document.getElementById('phone').value.trim();
@@ -169,38 +174,46 @@ document.addEventListener('DOMContentLoaded', function() {
             const message = document.getElementById('message').value.trim();
             const agree = document.getElementById('agree');
 
+            // Validate form
             let isValid = true;
 
+            // Validate name
             if (name === '' || name.length < 2) {
                 showError('nameError', 'Please enter a valid name (at least 2 characters)');
                 isValid = false;
             }
 
+            // Validate email
             if (!isValidEmail(email)) {
                 showError('emailError', 'Please enter a valid email address');
                 isValid = false;
             }
 
+            // Validate phone
             if (phone && !isValidPhone(phone)) {
                 showError('phoneError', 'Please enter a valid phone number');
                 isValid = false;
             }
 
+            // Validate subject
             if (subject === '') {
                 showError('subjectError', 'Please select a subject');
                 isValid = false;
             }
 
+            // Validate message
             if (message === '' || message.length < 10) {
                 showError('messageError', 'Please enter a message (at least 10 characters)');
                 isValid = false;
             }
 
+            // Validate agreement checkbox if present
             if (agree && !agree.checked) {
                 showError('agreeError', 'Please agree to be contacted about your project');
                 isValid = false;
             }
 
+            // If valid, send via EmailJS
             if (isValid) {
                 submitForm(contactForm, { name, email, phone, subject, message });
             }
@@ -215,6 +228,7 @@ function isValidEmail(email) {
 }
 
 function isValidPhone(phone) {
+    // Accept international format
     const phoneRegex = /^[\d\s\-\+\(\)]{10,}$/;
     return phoneRegex.test(phone);
 }
@@ -235,6 +249,7 @@ function clearErrors() {
     });
 }
 
+// --- UPDATED SECTION 1: submitForm ---
 function submitForm(formElement, fields) {
     const submitBtn = formElement.querySelector('button[type="submit"]');
     const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
@@ -327,8 +342,11 @@ function showSuccessMessage() {
     const successMessage = document.getElementById('successMessage');
     if (successMessage) {
         successMessage.style.display = 'block';
+
+        // Scroll to success message
         successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
+        // Hide after 5 seconds
         setTimeout(() => {
             successMessage.style.display = 'none';
         }, 5000);
@@ -343,6 +361,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const finalValue = parseInt(card.textContent);
 
         if (isNaN(finalValue)) {
+            // Handle non-numeric values like "100%"
             const match = card.textContent.match(/\d+/);
             if (match) {
                 const numericValue = parseInt(match[0]);
@@ -379,6 +398,7 @@ document.addEventListener('DOMContentLoaded', function() {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const img = entry.target;
+                    img.src = img.src;
                     img.classList.add('loaded');
                     observer.unobserve(img);
                 }
@@ -387,6 +407,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         images.forEach(img => imageObserver.observe(img));
     } else {
+        // Fallback for browsers that don't support IntersectionObserver
         images.forEach(img => img.classList.add('loaded'));
     }
 });
@@ -429,13 +450,13 @@ function showNotification(message, type = 'success') {
         border-radius: 8px;
         box-shadow: 0 2px 10px rgba(0,0,0,0.2);
         z-index: 10000;
+        animation: slideIn 0.3s ease-in-out;
     `;
 
     document.body.appendChild(notification);
 
     setTimeout(() => {
-        notification.style.opacity = '0';
-        notification.style.transition = 'opacity 0.3s ease';
+        notification.style.animation = 'slideOut 0.3s ease-in-out';
         setTimeout(() => {
             notification.remove();
         }, 300);
@@ -444,24 +465,23 @@ function showNotification(message, type = 'success') {
 
 // ==================== KEYBOARD SHORTCUTS ====================
 document.addEventListener('keydown', function(e) {
-    if (e.altKey && e.key.toLowerCase() === 'c') {
+    // Alt + C to scroll to contact
+    if (e.altKey && e.key === 'c') {
         const contactSection = document.querySelector('.contact-section');
         if (contactSection) {
             contactSection.scrollIntoView({ behavior: 'smooth' });
         }
     }
 
-    if (e.altKey && e.key.toLowerCase() === 'h') {
+    // Alt + H to go home
+    if (e.altKey && e.key === 'h') {
         window.location.href = 'index.html';
-    }
-
-    if (e.altKey && e.key.toLowerCase() === 'a') {
-        window.location.href = 'admin.html';
     }
 });
 
 // ==================== SCROLL TO TOP BUTTON ====================
 document.addEventListener('DOMContentLoaded', function() {
+    // Create scroll to top button
     const scrollTopBtn = document.createElement('button');
     scrollTopBtn.id = 'scrollTopBtn';
     scrollTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
@@ -485,6 +505,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.body.appendChild(scrollTopBtn);
 
+    // Show/hide scroll to top button
     window.addEventListener('scroll', function() {
         if (window.scrollY > 300) {
             scrollTopBtn.style.display = 'block';
@@ -493,6 +514,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // Scroll to top on click
     scrollTopBtn.addEventListener('click', function() {
         window.scrollTo({
             top: 0,
@@ -500,6 +522,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Scroll to top button hover effect
     scrollTopBtn.addEventListener('mouseover', function() {
         this.style.backgroundColor = '#0056b3';
         this.style.transform = 'scale(1.1)';
@@ -511,12 +534,59 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// ==================== PAGE LOAD & ACCESSIBILITY ====================
+// ==================== PAGE LOAD ANIMATION ====================
 window.addEventListener('load', function() {
     document.body.classList.add('loaded');
 });
 
+// ==================== SERVICE WORKER (PWA) ====================
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+        // Uncomment to enable service worker
+        // navigator.serviceWorker.register('/sw.js').then(function(registration) {
+        //     console.log('Service Worker registered:', registration);
+        // });
+    });
+}
+
+// ==================== PERFORMANCE MONITORING ====================
+if (window.performance && window.performance.timing) {
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            const perfData = window.performance.timing;
+            const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart;
+            console.log('Page Load Time:', pageLoadTime + 'ms');
+        }, 0);
+    });
+}
+
+// ==================== ACCESSIBILITY ENHANCEMENTS ====================
+// Add skip to main content link
 document.addEventListener('DOMContentLoaded', function() {
+    const skipLink = document.createElement('a');
+    skipLink.href = '#main-content';
+    skipLink.textContent = 'Skip to main content';
+    skipLink.style.cssText = `
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: #000;
+        color: white;
+        padding: 8px;
+        z-index: 100;
+    `;
+    skipLink.addEventListener('focus', function() {
+        this.style.top = '0';
+    });
+    skipLink.addEventListener('blur', function() {
+        this.style.top = '-40px';
+    });
+    document.body.insertBefore(skipLink, document.body.firstChild);
+});
+
+// ==================== ARIA LABELS ====================
+document.addEventListener('DOMContentLoaded', function() {
+    // Add aria labels to icon buttons
     const socialLinks = document.querySelectorAll('.social-links a');
     socialLinks.forEach(link => {
         const title = link.getAttribute('title');
@@ -526,17 +596,27 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+// ==================== SMOOTH PAGE TRANSITIONS ====================
 document.addEventListener('DOMContentLoaded', function() {
     const navLinks = document.querySelectorAll('a:not([target="_blank"])');
 
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
-            if (!href || href.startsWith('#')) return;
 
-            if (!href.startsWith('http') && !href.startsWith('mailto') && !href.startsWith('tel')) {
+            // Don't prevent default for anchor links
+            if (href && href.startsWith('#')) {
+                return;
+            }
+
+            // Check if it's an internal link
+            if (href && !href.startsWith('http') && !href.startsWith('mailto') && !href.startsWith('tel')) {
                 e.preventDefault();
+
+                // Add fade out animation
                 document.body.style.opacity = '0.7';
+
+                // Navigate after animation
                 setTimeout(() => {
                     window.location.href = href;
                 }, 150);
@@ -545,7 +625,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// ==================== VISITOR PAGE VIEW TRACKER ====================
+// --- UPDATED SECTION 2: VISITOR PAGE VIEW TRACKER ---
 document.addEventListener('DOMContentLoaded', function() {
     if (!window.location.pathname.includes('admin')) {
         fetch('/api/track', {
@@ -558,6 +638,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }).catch(() => {});
     }
 });
+
+
+    // Alt + A to open private Admin Dashboard
+    if (e.altKey && e.key.toLowerCase() === 'a') {
+        window.location.href = 'admin.html';
+    }
 
 // ==================== CONSOLE EASTER EGG ====================
 console.log('%c👨‍💻 Welcome to Fadipe Ayomide\'s Portfolio!', 'font-size: 20px; color: #007bff; font-weight: bold;');
